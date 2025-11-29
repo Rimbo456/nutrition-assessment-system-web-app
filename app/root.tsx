@@ -30,6 +30,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
+        {/* Early inline script: set theme class on <html> before CSS loads to make CSS variables effective */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{const s=localStorage.getItem('theme');const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;const cls=s?s:(prefersDark?'dark':'light');document.documentElement.classList.add(cls);}catch(e){} })();` }} />
         <Links />
       </head>
       <body>
